@@ -9,9 +9,9 @@
 <meta name="apple-mobile-web-app-title" content="汉字">
 <link rel="manifest" href="manifest.webmanifest">
 <link rel="apple-touch-icon" href="icons/apple-touch-icon.png">
-<script defer src="pwa.js?v=202611280001"></script>
+<script defer src="pwa.js?v=202611280002"></script>
 <script src="https://telegram.org/js/telegram-web-app.js"></script>
-<script>const APP_V="202611280001";fetch("version.json?t="+Date.now(),{cache:"no-store"}).then(r=>r.json()).then(j=>{if(j.v&&j.v!==APP_V&&!sessionStorage.getItem("upd"+j.v)){sessionStorage.setItem("upd"+j.v,"1");const u=new URL(location.href);u.searchParams.set("v",j.v);location.replace(u.toString())}}).catch(()=>{});</script>
+<script>const APP_V="202611280002";fetch("version.json?t="+Date.now(),{cache:"no-store"}).then(r=>r.json()).then(j=>{if(j.v&&j.v!==APP_V&&!sessionStorage.getItem("upd"+j.v)){sessionStorage.setItem("upd"+j.v,"1");const u=new URL(location.href);u.searchParams.set("v",j.v);location.replace(u.toString())}}).catch(()=>{});</script>
 <title>汉字 Тренажёр</title>
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Noto+Serif+SC:wght@500;700&family=Onest:wght@400;500;600;700&display=swap">

@@ -1,4 +1,4 @@
-const CACHE='hanzi-app-202611280001';
+const CACHE='hanzi-app-202611280002';
 const CORE=[
   './','./index.html','./manifest.webmanifest','./version.json','./pwa.js',
   './icons/apple-touch-icon.png','./icons/icon-192.png','./icons/icon-512.png',
