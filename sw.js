@@ -1,4 +1,4 @@
-const CACHE='hanzi-app-202611280002';
+const CACHE='hanzi-app-202611280003';
 const CORE=[
   './','./index.html','./manifest.webmanifest','./version.json','./pwa.js',
   './icons/apple-touch-icon.png','./icons/icon-192.png','./icons/icon-512.png',
@@ -23,8 +23,10 @@ self.addEventListener('fetch',event=>{
     }).catch(()=>caches.match('./index.html')));
     return;
   }
-  if(url.pathname.endsWith('/version.json')){
-    event.respondWith(fetch(request).catch(()=>caches.match('./version.json')));return;
+  if(url.pathname.endsWith('/version.json')||url.pathname.endsWith('/pwa.js')){
+    event.respondWith(fetch(request).then(response=>{
+      const copy=response.clone();caches.open(CACHE).then(cache=>cache.put(url.pathname.endsWith('/pwa.js')?'./pwa.js':'./version.json',copy));return response;
+    }).catch(()=>caches.match(url.pathname.endsWith('/pwa.js')?'./pwa.js':'./version.json')));return;
   }
   event.respondWith(caches.match(request,{ignoreSearch:true}).then(cached=>cached||fetch(request).then(response=>{
     if(response.ok)caches.open(CACHE).then(cache=>cache.put(request,response.clone()));return response;

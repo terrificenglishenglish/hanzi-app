@@ -122,5 +122,11 @@
     if(saved&&!sessionStorage.getItem('hanzi-unlocked'))pinWall('unlock');
     else if(standalone&&!saved)pinWall('create');
   });
-  if('serviceWorker'in navigator&&location.protocol==='https:')navigator.serviceWorker.register('./sw.js').catch(()=>{});
+  if('serviceWorker'in navigator&&location.protocol==='https:'){
+    navigator.serviceWorker.addEventListener('controllerchange',()=>{
+      if(sessionStorage.getItem('hanzi-sw-reloaded'))return;
+      sessionStorage.setItem('hanzi-sw-reloaded','1');location.reload();
+    });
+    navigator.serviceWorker.register('./sw.js').then(registration=>registration.update()).catch(()=>{});
+  }
 })();
