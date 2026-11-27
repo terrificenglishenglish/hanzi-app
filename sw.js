@@ -1,6 +1,6 @@
-const CACHE='hanzi-app-202611280004';
+const CACHE='hanzi-app-202611280005';
 const CORE=[
-  './','./index.html','./manifest.webmanifest','./version.json','./pwa.js',
+  './','./index.html','./manifest.webmanifest','./version.json','./pwa.js','./grammar.js',
   './icons/apple-touch-icon.png','./icons/icon-192.png','./icons/icon-512.png',
   './vendor/hanzi-writer.min.js','./data/words.js','./data/texts.js','./data/chars.js','./data/strokes.js',
   ...'0123456789abcdef'.split('').map(x=>'./audio/a'+x+'.json')

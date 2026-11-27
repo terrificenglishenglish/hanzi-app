@@ -110,7 +110,7 @@ button:focus-visible{outline:2px solid var(--accent);outline-offset:2px}
 .forecast i{display:block;width:100%;max-width:28px;background:var(--accent);border-radius:4px 4px 0 0;min-height:2px;opacity:.85}
 .tabs{position:fixed;left:0;right:0;bottom:0;background:var(--surface);border-top:1px solid var(--line);display:flex;justify-content:center;
   padding-bottom:env(safe-area-inset-bottom,0px);padding-left:max(16px,env(safe-area-inset-left,0px));padding-right:max(16px,env(safe-area-inset-right,0px));z-index:5}
-.tabs .in{display:grid;grid-template-columns:repeat(5,1fr);max-width:440px;width:100%}
+.tabs .in{display:grid;grid-template-columns:repeat(6,1fr);max-width:440px;width:100%}
 .tab{padding:10px 4px 12px;display:flex;flex-direction:column;align-items:center;gap:2px;font-size:12px;color:var(--muted);font-weight:500}
 .tab b{font-family:var(--hz);font-size:20px;line-height:1.1;font-weight:700}
 .tab.on{color:var(--accent)}
@@ -219,11 +219,13 @@ body.wov-open #app,body.wov-open .tabs,body.wov-open .sheet{display:none!importa
   <button class="tab" data-t="learn"><b>学</b>Учить</button>
   <button class="tab" data-t="words"><b>词</b>Уроки</button>
   <button class="tab" data-t="texts"><b>读</b>Тексты</button>
+  <button class="tab" data-t="grammar"><b>法</b>Грамматика</button>
   <button class="tab" data-t="games"><b>玩</b>Игры</button>
   <button class="tab" data-t="test"><b>测</b>Тест</button>
 </div></nav>
 
 <script src="https://cdn.jsdelivr.net/npm/hanzi-writer@3.7.2/dist/hanzi-writer.min.js"></script>
+<script src="grammar.js"></script>
 <script>
 /*DATA*/
 /*TEXTS*/
@@ -353,7 +355,7 @@ function newList(){
 let tab='learn',cur='';
 function setTab(t){tab=t;document.querySelectorAll('.tab').forEach(b=>b.classList.toggle('on',b.dataset.t===t));
   window.scrollTo(0,0);
-  stopAll();if(t==='learn')learnHome();else if(t==='words')wordsHome();else if(t==='texts')textsHome();else if(t==='games')gamesHome();else testHome()}
+  stopAll();if(t==='learn')learnHome();else if(t==='words')wordsHome();else if(t==='texts')textsHome();else if(t==='grammar')grammarHome();else if(t==='games')gamesHome();else testHome()}
 document.querySelectorAll('.tab').forEach(b=>b.onclick=()=>setTab(b.dataset.t));
 const showTabs=v=>{$('#tabs').hidden=!v};
 

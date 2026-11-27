@@ -68,6 +68,7 @@ shutil.copy('hw/package/dist/hanzi-writer.min.js', OUT + '/vendor/hanzi-writer.m
 # Files that turn the website into an installable iPhone/Android app.
 for f in ['manifest.webmanifest', 'pwa.js', 'sw.js']:
     shutil.copy('../' + f, OUT + '/' + f)
+shutil.copy('../grammar.js', OUT + '/grammar.js')
 sw_path = OUT + '/sw.js'
 sw = open(sw_path).read()
 sw = re.sub(r"const CACHE='hanzi-app-[^']+';", "const CACHE='hanzi-app-" + V + "';", sw, count=1)

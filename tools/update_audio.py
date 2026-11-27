@@ -55,6 +55,12 @@ def required_texts() -> list[str]:
             for token in sentence["t"]:
                 if re.search(r"[一-鿿]", token[0]):
                     result.add(clean(token[0]))
+    grammar_path = ROOT / "grammar.js"
+    if grammar_path.exists():
+        source = grammar_path.read_text(encoding="utf-8")
+        match = re.search(r"const GRAMMAR_AUDIO=(.*?);\n", source, re.S)
+        if match:
+            result.update(json.loads(match.group(1)))
     return sorted(text for text in result if text.strip())
 
 
