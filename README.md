@@ -1,12 +1,16 @@
-# 汉字 Тренажёр
+# 汉字 · Китайский с Настей
 
-Мини-приложение в Telegram для китайских слов из уроков Насти.
+Личный тренажёр китайских слов из уроков Насти. Работает в Telegram и как
+самостоятельное устанавливаемое приложение на iPhone, Android и компьютере.
 
 - `index.html` — само приложение (карточки, уроки, тексты, игры, письмо, тест)
 - `data/words.js` — уроки и слова, `data/texts.js` — тексты, `data/chars.js` — значения иероглифов, `data/strokes.js` — черты
 - `audio/a0..af.json` — озвучка (mp3 в base64, 1084 записи), список ключей в `index.html` (AK)
+- `manifest.webmanifest`, `pwa.js`, `sw.js` — установка, личный PIN и офлайн-режим
+- `icons/` — иконки приложения
 - `.github/workflows/remind.yml` — ежедневное напоминание в Telegram
 
-Прогресс хранится в облаке Telegram (CloudStorage), поэтому одинаков на телефоне и компьютере.
+В Telegram прогресс синхронизируется через CloudStorage. В самостоятельном приложении
+он хранится на устройстве. После установки пользователь может задать четырёхзначный PIN.
 
 Черты: [Hanzi Writer](https://hanziwriter.org), данные [Make Me a Hanzi](https://github.com/skishore/makemeahanzi) (Arphic Public License).

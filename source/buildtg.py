@@ -5,6 +5,7 @@ OUT = 'tg'
 os.makedirs(OUT + '/data', exist_ok=True)
 os.makedirs(OUT + '/vendor', exist_ok=True)
 os.makedirs(OUT + '/audio', exist_ok=True)
+os.makedirs(OUT + '/icons', exist_ok=True)
 
 tpl = open('tpl.html').read()
 
@@ -63,6 +64,16 @@ shutil.copy('texts.js', OUT + '/data/texts.js')
 open(OUT + '/data/chars.js', 'w').write(open('charpy.js').read() + open('charru.js').read())
 shutil.copy('strokes.js', OUT + '/data/strokes.js')
 shutil.copy('hw/package/dist/hanzi-writer.min.js', OUT + '/vendor/hanzi-writer.min.js')
+
+# Files that turn the website into an installable iPhone/Android app.
+for f in ['manifest.webmanifest', 'pwa.js', 'sw.js']:
+    shutil.copy('../' + f, OUT + '/' + f)
+sw_path = OUT + '/sw.js'
+sw = open(sw_path).read()
+sw = re.sub(r"const CACHE='hanzi-app-[^']+';", "const CACHE='hanzi-app-" + V + "';", sw, count=1)
+open(sw_path, 'w').write(sw)
+for f in ['apple-touch-icon.png', 'icon-192.png', 'icon-512.png']:
+    shutil.copy('../icons/' + f, OUT + '/icons/' + f)
 
 # recorded audio: the same packed clips the claude.ai page uses (audio/a0..af.json)
 import glob
