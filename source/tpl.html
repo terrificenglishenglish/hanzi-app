@@ -492,8 +492,10 @@ function wordsHome(){
     return `<button class="lrow" data-l="${n}"><span class="lnum">${n}</span><span class="lname"><b>${esc(t)}</b>${bar(c,ws.length)}</span><span class="pill todo">${ws.length} сл.</span></button>`}).join('');
   app.innerHTML=`
     <div><div class="eyebrow">${WORDS.length} слов · ${LESSONS.length} уроков</div><h1 style="margin-top:6px">Уроки</h1></div>
+    <div class="panel"><button class="btn ghost" id="moveProgress">⇄ Перенести прогресс</button><p class="small muted" style="margin-top:8px">Копирование между Telegram и установленным приложением.</p></div>
     <div class="panel"><div class="lessons">${rows}</div></div>
     <div class="legend"><span><i class="dot" style="background:var(--known)"></i>знаю</span><span><i class="dot" style="background:var(--unsure)"></i>учу</span><span><i class="dot" style="background:var(--new)"></i>новое</span><span><i class="dot" style="background:var(--line)"></i>не проверено</span></div>`;
+  $('#moveProgress').onclick=()=>window.openProgressTransfer?.();
   app.querySelectorAll('.lrow').forEach(b=>b.onclick=()=>lessonView(+b.dataset.l));
 }
 function lessonView(n){

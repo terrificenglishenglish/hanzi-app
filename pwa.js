@@ -110,14 +110,11 @@
       }catch(e){status.textContent='Этот код не распознан. Скопируй его ещё раз целиком.'}
     };
   }
-  function progressButton(){
-    const button=document.createElement('button');button.className='move-progress';button.textContent='⇄ Прогресс';button.onclick=transferModal;document.body.appendChild(button);
-  }
+  window.openProgressTransfer=transferModal;
 
   addEventListener('beforeinstallprompt',event=>{event.preventDefault();installPrompt=event;installCard()});
   addEventListener('DOMContentLoaded',()=>{
     installCard();
-    progressButton();
     const saved=localStorage.getItem('hanzi-pin');
     if(saved&&!sessionStorage.getItem('hanzi-unlocked'))pinWall('unlock');
     else if(standalone&&!saved)pinWall('create');
