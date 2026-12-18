@@ -48,7 +48,7 @@ html = ('<!doctype html>\n<html lang="ru">\n<head>\n<meta charset="utf-8">\n'
         + head.replace('<style>', '<style>\n' + RESET, 1) + '</style>\n</head>\n<body>\n' + body.strip() + '\n</body>\n</html>\n')
 import time
 V = time.strftime('%Y%m%d%H%M')
-for f in ['vendor/hanzi-writer.min.js','data/words.js','data/texts.js','data/chars.js','data/strokes.js']:
+for f in ['vendor/hanzi-writer.min.js','data/words.js','data/texts.js','data/chars.js','data/strokes.js','focus.js','current.js']:
     html = html.replace('src="'+f+'"', 'src="'+f+'?v='+V+'"')
 html = html.replace("fetch('audio/a'+i+'.json')", "fetch('audio/a'+i+'.json?v='+APP_V)")
 # self-update: if the server has a newer build than this cached page, reload onto it
@@ -69,6 +69,8 @@ shutil.copy('hw/package/dist/hanzi-writer.min.js', OUT + '/vendor/hanzi-writer.m
 for f in ['manifest.webmanifest', 'pwa.js', 'sw.js']:
     shutil.copy('../' + f, OUT + '/' + f)
 shutil.copy('../grammar.js', OUT + '/grammar.js')
+shutil.copy('../focus.js', OUT + '/focus.js')
+shutil.copy('../current.js', OUT + '/current.js')
 sw_path = OUT + '/sw.js'
 sw = open(sw_path).read()
 sw = re.sub(r"const CACHE='hanzi-app-[^']+';", "const CACHE='hanzi-app-" + V + "';", sw, count=1)

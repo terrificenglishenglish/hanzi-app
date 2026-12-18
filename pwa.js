@@ -56,7 +56,7 @@
     };
   }
 
-  const progressKeys=['hz-placement','hz-srs','hz-reader'];
+  const progressKeys=['hz-placement','hz-srs','hz-reader','hz-focus'];
   const toBase64=text=>{
     const bytes=new TextEncoder().encode(text);let binary='';
     for(let i=0;i<bytes.length;i+=32768)binary+=String.fromCharCode(...bytes.subarray(i,i+32768));

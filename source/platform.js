@@ -44,7 +44,7 @@ const Cloud={pending:{},timer:0,
   }
 };
 // after start: if another device saved newer progress, take it
-setTimeout(()=>Cloud.pull(['hz-placement','hz-srs','hz-reader'],res=>{
+setTimeout(()=>Cloud.pull(['hz-placement','hz-srs','hz-reader','hz-focus'],res=>{
   let newer=false;
   for(const [k,{t,v}] of Object.entries(res)){if(t>Store.stamp(k)){try{localStorage.setItem(k,JSON.stringify(v));localStorage.setItem(k+'@t',String(t))}catch(e){}newer=true}}
   if(newer)location.reload();

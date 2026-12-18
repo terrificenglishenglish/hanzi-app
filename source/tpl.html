@@ -221,11 +221,12 @@ body.wov-open #app,body.wov-open .tabs,body.wov-open .sheet{display:none!importa
   <button class="tab" data-t="texts"><b>读</b>Тексты</button>
   <button class="tab" data-t="grammar"><b>法</b>Грамматика</button>
   <button class="tab" data-t="games"><b>玩</b>Игры</button>
-  <button class="tab" data-t="test"><b>测</b>Тест</button>
+  <button class="tab" data-t="current"><b>重</b>Актуальные</button>
 </div></nav>
 
 <script src="https://cdn.jsdelivr.net/npm/hanzi-writer@3.7.2/dist/hanzi-writer.min.js"></script>
 <script src="grammar.js"></script>
+<script src="focus.js"></script>
 <script>
 /*DATA*/
 /*TEXTS*/
@@ -355,7 +356,7 @@ function newList(){
 let tab='learn',cur='';
 function setTab(t){tab=t;document.querySelectorAll('.tab').forEach(b=>b.classList.toggle('on',b.dataset.t===t));
   window.scrollTo(0,0);
-  stopAll();if(t==='learn')learnHome();else if(t==='words')wordsHome();else if(t==='texts')textsHome();else if(t==='grammar')grammarHome();else if(t==='games')gamesHome();else testHome()}
+  stopAll();if(t==='learn')learnHome();else if(t==='words')wordsHome();else if(t==='texts')textsHome();else if(t==='grammar')grammarHome();else if(t==='games')gamesHome();else if(t==='current')currentHome();else testHome()}
 document.querySelectorAll('.tab').forEach(b=>b.onclick=()=>setTab(b.dataset.t));
 const showTabs=v=>{$('#tabs').hidden=!v};
 
@@ -369,7 +370,6 @@ function learnHome(){
   const due=dueList(),{left,ids}=newList(),nNew=Math.min(left,ids.length);
   const learned=WORDS.filter((w,i)=>isLearned(i)).length;
   const learning=Object.keys(C.cards).length-learned;
-  const tested=Object.keys(S.done).length;
   // forecast: reviews due on each of the next 7 days
   const days=[...Array(7)].map((_,d)=>{const s=new Date();s.setHours(0,0,0,0);const a=s.getTime()+d*DAY,b=a+DAY;
     return Object.values(C.cards).filter(c=>d===0?c.due<b:c.due>=a&&c.due<b).length});
@@ -386,7 +386,6 @@ function learnHome(){
       </div>
       <p class="small muted" style="margin-top:8px">${C.dir==='ru'?'Видишь русское слово и вспоминаешь иероглиф.':'Видишь иероглиф и вспоминаешь перевод.'}</p></div>
     ${total?`<button class="btn" id="go">Начать</button>`:`<p class="muted">Новые слова закончились или дневной лимит в ${NEW_PER_DAY} слов уже пройден. Заходи завтра: приложение покажет слова, у которых подойдёт срок.</p>`}
-    ${!tested?`<div class="note"><span>Ты ещё не проходила вводный тест. Пройди хотя бы пару уроков: слова, которые ты знаешь, сразу уйдут на задний план и не будут мешать новым.</span><button class="btn ghost" id="totest">Пройти тест</button></div>`:''}
     <div class="panel"><h2>Ближайшая неделя</h2><p class="small muted" style="margin-top:2px">Сколько слов придёт на повторение. Выученные слова приходят редко, раз в 1–3 месяца.</p>
       <div class="forecast">${days.map((v,d)=>{const dt=new Date(Date.now()+d*DAY);return `<div><span>${v}</span><i style="height:${v/mx*48}px"></i><span>${dn[d]||wd[dt.getDay()]}</span></div>`}).join('')}</div></div>
     <div class="panel"><h2 style="margin-bottom:6px">Как это работает</h2>
@@ -394,7 +393,6 @@ function learnHome(){
     <div class="legend"><span>Уже в работе: ${learning} сл.</span><span>Ещё не начаты: ${ids.length} сл.</span></div>`;
   $('#go')?.addEventListener('click',()=>startSession(due,ids.slice(0,nNew)));
   app.querySelectorAll('.seg button').forEach(b=>b.onclick=()=>{C.dir=b.dataset.d;saveC();learnHome()});
-  $('#totest')?.addEventListener('click',()=>setTab('test'));
 }
 function plural(n,a,b,c){const m=n%10,h=n%100;return m===1&&h!==11?a:m>=2&&m<=4&&(h<12||h>14)?b:c}
 
@@ -752,3 +750,4 @@ function results(){
 
 setTab('learn');
 </script>
+<script src="current.js"></script>
