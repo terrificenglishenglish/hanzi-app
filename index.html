@@ -9,9 +9,9 @@
 <meta name="apple-mobile-web-app-title" content="汉字">
 <link rel="manifest" href="manifest.webmanifest">
 <link rel="apple-touch-icon" href="icons/apple-touch-icon.png">
-<script defer src="pwa.js?v=202612180300"></script>
+<script defer src="pwa.js?v=202612250305"></script>
 <script src="https://telegram.org/js/telegram-web-app.js"></script>
-<script>const APP_V="202612180300";fetch("version.json?t="+Date.now(),{cache:"no-store"}).then(r=>r.json()).then(j=>{if(j.v&&j.v!==APP_V&&!sessionStorage.getItem("upd"+j.v)){sessionStorage.setItem("upd"+j.v,"1");const u=new URL(location.href);u.searchParams.set("v",j.v);location.replace(u.toString())}}).catch(()=>{});</script>
+<script>const APP_V="202612250305";fetch("version.json?t="+Date.now(),{cache:"no-store"}).then(r=>r.json()).then(j=>{if(j.v&&j.v!==APP_V&&!sessionStorage.getItem("upd"+j.v)){sessionStorage.setItem("upd"+j.v,"1");const u=new URL(location.href);u.searchParams.set("v",j.v);location.replace(u.toString())}}).catch(()=>{});</script>
 <title>汉字 Тренажёр</title>
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Noto+Serif+SC:wght@500;700&family=Onest:wght@400;500;600;700&display=swap">
@@ -236,13 +236,13 @@ body.wov-open #app,body.wov-open .tabs,body.wov-open .sheet{display:none!importa
   <button class="tab" data-t="current"><b>重</b>Актуальные</button>
 </div></nav>
 
-<script src="vendor/hanzi-writer.min.js?v=202612180300"></script>
-<script src="data/words.js?v=202612180300"></script>
-<script src="data/texts.js?v=202612180300"></script>
-<script src="data/chars.js?v=202612180300"></script>
-<script src="data/strokes.js?v=202612180300"></script>
-<script src="grammar.js?v=202612180300"></script>
-<script src="focus.js?v=202612180300"></script>
+<script src="vendor/hanzi-writer.min.js?v=202612250305"></script>
+<script src="data/words.js?v=202612250305"></script>
+<script src="data/texts.js?v=202612250305"></script>
+<script src="data/chars.js?v=202612250305"></script>
+<script src="data/strokes.js?v=202612250305"></script>
+<script src="grammar.js?v=202612250305"></script>
+<script src="focus.js?v=202612250305"></script>
 <script>
 /* ---------- PLATFORM: Telegram, cloud sync, recorded audio ---------- */
 const tg=(window.Telegram&&Telegram.WebApp&&Telegram.WebApp.initData)?Telegram.WebApp:null;
@@ -1208,6 +1208,6 @@ function results(){
 
 setTab('learn');
 </script>
-<script src="current.js?v=202612180300"></script>
+<script src="current.js?v=202612250305"></script>
 </body>
 </html>
